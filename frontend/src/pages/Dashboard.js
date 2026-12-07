@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import API_BASE_URL from '../config/api';
 
 export default function Dashboard() {
   const [url, setUrl] = useState('');
@@ -54,7 +55,7 @@ export default function Dashboard() {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await axios.post('http://localhost:5000/api/clone', { url, option: safeOptions }, {
+      const response = await axios.post(`${API_BASE_URL}/api/clone`, { url, option: safeOptions }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       
@@ -112,7 +113,7 @@ export default function Dashboard() {
                   const iframe = document.querySelector('iframe');
                   const modifiedHtml = iframe.contentWindow.document.documentElement.outerHTML;
 
-                  await axios.post('http://localhost:5000/api/clone/save', 
+                  await axios.post(`${API_BASE_URL}/api/clone/save`, 
                     { url, customHtml: modifiedHtml }, 
                     { headers: { Authorization: `Bearer ${token}` } }
                   );

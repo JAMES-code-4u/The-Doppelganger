@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
+import API_BASE_URL from '../config/api';
 
 export default function Verify2FA() {
   const [emailOtp, setEmailOtp] = useState('');
@@ -15,7 +16,7 @@ export default function Verify2FA() {
     e.preventDefault();
     try {
       // 1. Fire the tokens directly to the backend verification matrix
-      const response = await axios.post('http://localhost:5000/api/auth/verify-2fa', {
+      const response = await axios.post(`${API_BASE_URL}/api/auth/verify-2fa`, {
         userId,
         emailOTP: emailOtp,
         phoneOTP: phoneOtp

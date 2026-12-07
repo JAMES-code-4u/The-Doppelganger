@@ -12,7 +12,14 @@ exports.cloneSystem = async (req, res) => {
     try {
         const browser = await puppeteer.launch({ 
             headless: true,
-            args: ['--disable-web-security', '--disable-features=IsolateOrigins,site-per-process']
+            executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
+            args: [
+                '--no-sandbox',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage',
+                '--disable-web-security',
+                '--disable-features=IsolateOrigins,site-per-process'
+            ]
         });
         const page = await browser.newPage();
         
